@@ -1,0 +1,66 @@
+# .env files (contains secrets)
+.env
+.env.local
+.env.*.local
+
+# IDE files
+.idea/
+.vscode/
+*.iml
+*.iws
+*.ipr
+.project
+.classpath
+.settings/
+
+# Build outputs
+target/
+build/
+dist/
+out/
+*.class
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+#Frontend dependencies
+frontend-react/node_modules/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# AI Models (large files)
+ai-models/
+*.model
+*.pkl
+*.h5
+
+# Database files (if running locally)
+*.db
+*.sqlite
+
+# Temporary files
+*.tmp
+*.temp
+*.swp
+*.swo
+*~
+
+# Docker volumes (local development)
+docker-volumes/
+
+# Maven wrapper
+.mvn/wrapper/maven-wrapper.jar
+
+# Test coverage
+coverage/
+.nyc_output/
+
+# Environment-specific configs (keep examples)
+!.env.example
+!frontend-react/.env.example

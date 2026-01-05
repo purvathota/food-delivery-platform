@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: platform-config
+  namespace: default
+data:
+  SPRING_PROFILES_ACTIVE: "production"
+  EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: "http://eureka-server:8761/eureka/"
+  SPRING_DATASOURCE_URL: "jdbc:postgresql://postgres:5432/fooddelivery"
+  SPRING_DATA_MONGODB_URI: "mongodb://mongodb:27017/fooddelivery"
+  SPRING_RABBITMQ_HOST: "rabbitmq"
+  SPRING_KAFKA_BOOTSTRAP_SERVERS: "kafka:9092"
+  ZIPKIN_BASE_URL: "http://zipkin:9411"
+  LOGGING_LEVEL_ROOT: "INFO"
+  LOGGING_LEVEL_COM_FOODDELIVERY: "DEBUG"

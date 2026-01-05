@@ -1,0 +1,115 @@
+server:
+  port: ${AI_SERVICE_PORT:8086}
+
+spring:
+  application:
+    name: ai-recommendation-service
+  
+  profiles:
+    active: ${SPRING_PROFILES_ACTIVE:dev}
+  
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${AI_DB_NAME:ai_service_db}
+    username: ${DB_USERNAME:fooddelivery}
+    password: ${DB_PASSWORD:fooddelivery123}
+    driver-class-name: org.postgresql.Driver
+  
+  jpa:
+    hibernate:
+      ddl-auto: ${DDL_AUTO:validate}
+    show-sql: ${SHOW_SQL:false}
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+    open-in-view: false
+
+  data:
+    mongodb:
+      uri: mongodb://${MONGO_USER:admin}:${MONGO_PASSWORD:admin123}@${MONGO_HOST:localhost}:${MONGO_PORT:27017}/${MONGO_DB:ai_training_data}?authSource=admin
+    
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      password: ${REDIS_PASSWORD:}
+
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+    consumer:
+      group-id: ai-service-group
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
+      properties:
+        spring.json.trusted.packages: "*"
+
+eureka:
+  client:
+    service-url:
+      defaultZone: ${EUREKA_SERVER_URL:http://localhost:8761/eureka/}
+    fetch-registry: true
+    register-with-eureka: true
+  instance:
+    prefer-ip-address: true
+
+# AI Model Configuration
+ai:
+  model:
+    path: ${AI_MODEL_PATH:./ai-models}
+    retrain-cron: ${AI_RETRAIN_CRON:0 0 2 * * ?} # Retrain at 2 AM daily
+  recommendation:
+    min-similarity-threshold: ${AI_MIN_SIMILARITY:0.3}
+    max-recommendations: ${AI_MAX_RECOMMENDATIONS:10}
+  eta:
+    base-speed-kmh: ${AI_ETA_BASE_SPEED:30}
+    traffic-multiplier: ${AI_ETA_TRAFFIC_MULTIPLIER:1.5}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus,custom-metrics
+  endpoint:
+    health:
+      show-details: always
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+
+logging:
+  level:
+    com.fooddelivery.ai: ${LOGGING_LEVEL_APP:DEBUG}
+    org.tribuo: ${LOGGING_LEVEL_AI:INFO}
+
+---
+spring:
+  config:
+    activate:
+      on-profile: dev
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+
+---
+spring:
+  config:
+    activate:
+      on-profile: staging
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: false
+
+---
+spring:
+  config:
+    activate:
+      on-profile: prod
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: false

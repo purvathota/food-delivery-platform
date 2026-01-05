@@ -1,0 +1,46 @@
+.restaurants-page {
+    min-height: 100vh;
+    padding: var(--spacing-2xl) 0;
+}
+
+.restaurants-header {
+    margin-bottom: var(--spacing-xl);
+}
+
+.restaurants-header h1 {
+    margin-bottom: var(--spacing-lg);
+    text-align: center;
+}
+
+.search-container {
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.search-input {
+    padding: var(--spacing-md) var(--spacing-lg);
+    font-size: 1rem;
+}
+
+.restaurant-badges {
+    position: absolute;
+    top: var(--spacing-sm);
+    right: var(--spacing-sm);
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+    align-items: flex-end;
+}
+
+.restaurant-address {
+    color: var(--text-tertiary);
+    font-size: 0.8rem;
+    margin-bottom: var(--spacing-sm);
+}
+
+.empty-state {
+    text-align: center;
+    padding: var(--spacing-2xl);
+    color: var(--text-secondary);
+    grid-column: 1 / -1;
+}
