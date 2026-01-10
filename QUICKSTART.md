@@ -96,3 +96,4 @@ If you modify code, you must rebuild the specific service image:
 ./mvnw clean package -pl user-service -am -DskipTests
 docker-compose -f docker-compose-full.yml up -d --build user-service
 ```
+ 

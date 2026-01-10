@@ -36,3 +36,4 @@ Current State: **Beta / MVP Complete**
 ## 🐛 Known Issues
 - Initial cold start (first run) may take time due to multiple service dependencies.
 - Frontend may require refresh if services are not fully healthy upon load.
+ 
