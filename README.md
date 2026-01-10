@@ -1,320 +1,123 @@
-<div align="center">
-  <img src="docs/logo.png" width="120" alt="Logo">
-  <h1>🍔 SmartEats – AI-Driven Food Delivery Platform</h1>
-  <p><i>Next-generation microservices ecosystem with AI recommendations & real-time tracking.</i></p>
+# SmartEats – Event-Driven Food Delivery Backend Platform 🍔
+### Next-generation microservices ecosystem for food delivery with AI-powered recommendations & ETA prediction.
 
-  [![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.2.x-brightgreen)](https://spring.io/projects/spring-boot)
-  [![React](https://img.shields.io/badge/React-18-blue)](https://react.dev/)
-  [![Kubernetes](https://img.shields.io/badge/K8s-Ready-blue)](https://kubernetes.io/)
-  [![License](https://img.shields.io/badge/License-MIT-yellow)](LICENSE)
-  [![CI/CD Status](https://github.com/purvathota/food-delivery-platform/actions/workflows/ci-cd.yml/badge.svg?branch=master)](https://github.com/purvathota/food-delivery-platform/actions)
-</div>
-
----
+![Java](https://img.shields.io/badge/Java-17-orange) ![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.2-green) ![React](https://img.shields.io/badge/React-18-blue) ![Tribuo](https://img.shields.io/badge/AI-Tribuo-purple) ![License](https://img.shields.io/badge/License-MIT-grey)
 
 ## 🌟 Overview
+The **SmartEats** is a state-of-the-art microservices application designed for scale, reliability, and intelligence in the on-demand food delivery industry. It demonstrates modern architectural patterns including event-driven communication (Kafka), machine learning integration (Tribuo) and database segregation (Postgres, Mongo).
 
-The **SmartEats – AI-Driven Food Delivery Platform** is a state-of-the-art microservices application designed for scale, reliability, and intelligence. It demonstrates modern architectural patterns including event-driven communication (Kafka), service discovery (Eureka), and machine learning integration (Tribuo).
-
-### ✨ Key Features
-- **🧠 AI-Driven Intelligience**: Personalized recommendations and smart ETA prediction.
-- **🛰️ Real-time Tracking**: Live driver location updates via WebSockets.
-- **🛡️ Cloud-Native Security**: JWT-based authentication and secure gateway.
-- **🚀 Scalable DevOps**: Production-ready Kubernetes manifests and GitHub Actions.
+## ✨ Key Features
+*   🧠 **AI-Driven Intelligence**: Personalized restaurant recommendations, dynamic ETA prediction, and partial smart offers.
+*   📦 **Smart Order Management**: Real-time order tracking, status updates via Kafka events.
+*   🍽️ ** comprehensive Restaurant Management**: Granular control over menus, pricing, and availability.
+*   🛡️ **Secure & Scalable**: Microservices architecture with API Gateway, Eureka Discovery, and JWT authentication.
+*   🚀 **Modern Tech Stack**: Production-ready setup with Docker Compose, multiple database types (SQL/NoSQL), and React frontend.
 
 ## 🏗️ Architecture
 
-```mermaid
-graph TD
-    subgraph Client
-        React[React Frontend]
-    end
+### 🚀 Technology Stack
+*   **Backend (Microservices)**: Java 17, Spring Boot 3.2, Spring Cloud (Gateway, Eureka)
+*   **Frontend**: Modern React 18, Vite, Redux Toolkit, TailwindCSS
+*   **AI/ML**: Oracle Tribuo (Planned/Integrated for Classification & Regression), Rule-based Logic
+*   **Infrastructure**: Docker, PostgreSQL, MongoDB, Redis, Zookeeper, Kafka, Prometheus, Grafana
 
-    subgraph "API Gateway Layer"
-        AG[Spring Cloud Gateway :8080]
-    end
-
-    subgraph "Microservices Layer"
-        US[User Service :8081]
-        RS[Restaurant Service :8082]
-        OS[Order Service :8083]
-        DS[Delivery Service :8084]
-        PS[Payment Service :8085]
-        AIS[AI Rec Service :8086]
-    end
-
-    subgraph "Infrastructure Layer"
-        ES[Eureka Server :8761]
-        Kafka[Apache Kafka :9092]
-        DB[(PostgreSQL :5432)]
-        Mongo[(MongoDB :27017)]
-        Redis[(Redis :6379)]
-    end
-
-    React --> AG
-    AG --> US & RS & OS & DS & PS & AIS
-    US & RS & OS & DS & PS & AIS -.-> ES
-    OS -- "Order Events" --> Kafka
-    Kafka -- "Assignment" --> DS
-    AIS -- "Intelligence" --> RS & US
-    US & RS & OS & DS & PS --> DB
-    AIS --> Mongo
-```
-
----
-
-## 🚀 Technology Stack
-
-<details>
-<summary><b>Backend (Microservices)</b></summary>
-
-- **Java 17** + **Spring Boot 3.2.x**
-- **Spring Cloud Gateway** (API Gateway)
-- **Spring Cloud Netflix Eureka** (Service Discovery)
-- **Apache Kafka** (Event-Driven Architecture)
-- **Oracle Tribuo** (Java ML Library for Recommendations)
-- **PostgreSQL** (Primary Relational Store)
-- **MongoDB** (Storage for AI Models & Training Data)
-- **Redis** (Distributed Caching)
-- **WebSocket** (Real-time tracking of drivers)
-- **Springdoc OpenAPI (Swagger)** (Interactive API documentation)
-</details>
-
-<details>
-<summary><b>Frontend (Modern React)</b></summary>
-
-- **React 18** with **Vite**
-- **Redux Toolkit** (Global state for Auth, Cart, Orders)
-- **Tailwind CSS** (Modern, responsive UI)
-- **WebSocket API** (Real-time updates)
-</details>
-
-<details>
-<summary><b>Infrastructure & DevOps</b></summary>
-
-- **Docker** & **Docker Compose** (Local development & testing)
-- **Kubernetes (K8s)** (Production-grade orchestration)
-- **GitHub Actions** (CI/CD with Trivy security scanning)
-- **Prometheus & Grafana** (Metrics & Dashboards)
-- **Loki & Promtail** (Centralized Log management)
-</details>
-
----
-
-## 📦 Microservices Ecosystem
+### 📦 Microservices Ecosystem
 
 | Service | Responsibility | Port |
 | :--- | :--- | :--- |
-| **User Service** | Auth, Profiles, Preferences | `8081` |
-| **Restaurant Service** | Menu & Availability | `8082` |
-| **Order Service** | Checkout & Life-cycle | `8083` |
-| **Delivery Service** | Driver Assignment & Tracking | `8084` |
-| **Payment Service** | Transaction Processing | `8085` |
-| **AI Service** | Recommendations & Predictions | `8086` |
-| **API Gateway** | Routing & Rate Limiting | `8080` |
-| **Eureka Server** | Service Registry | `8761` |
+| **API Gateway** | Central entry point, routing, rate limiting | `8080` |
+| **User Service** | User management, Authentication (JWT), Profiles | `8081` |
+| **Restaurant Service** | Restaurant management, Menu retrieval | `8082` |
+| **Order Service** | Order lifecycle, Status tracking | `8083` |
+| **Delivery Service** | Driver assignment, Logistics | `8084` |
+| **Payment Service** | Payment processing (Mock) | `8085` |
+| **AI Service** | Recommendations, ETA, Offers | `8086` |
+| **Frontend** | User Interface (React) | `80` (Docker) / `3000` (Dev) |
+| **Eureka Server** | Service Discovery | `8761` |
 
 ## 🧠 AI Features
 
-### 1. Food Recommendation System
-- **Collaborative Filtering**: Based on similar user preferences
-- **Content-Based Filtering**: Cuisine, ingredients, dietary restrictions
-- **Hybrid Approach**: Combined for better accuracy
+#### 1. Restaurant Recommendation Engine
+*   **Logic**: Analysis of user preferences and order history (Planned integration with Tribuo).
+*   **Goal**: Personalize the home screen feed for higher conversion.
+*   **Endpoint**: `GET /api/ai/recommendations/{userId}`
 
-### 2. Personalized Restaurant Ranking
-Factors: User history, distance, delivery time, ratings, popularity
+#### 2. ETA Prediction
+*   **Inputs**: Distance (Haversine), Traffic Multipliers.
+*   **Goal**: Provide accurate delivery estimates to users before they order.
+*   **Endpoint**: `GET /api/ai/eta`
 
-### 3. Delivery ETA Prediction
-Machine learning model considering:
-- Distance
-- Traffic patterns
-- Historical data
-- Time of day
-
-### 4. Dynamic Pricing & Offers
-Predictive model for optimal discount strategies
-
----
-
-## 🧠 AI & Machine Learning Capabilities
-
-This platform incorporates sophisticated AI models to optimize every stage of the food delivery lifecycle.
-
-### 1. Smart Recommendations
-- **Collaborative Filtering**: Analyzing user patterns to suggest relevant restaurants.
-- **Content-Based Filtering**: Matching user preferences (cuisine, dietary) with restaurant meta-data.
-
-### 2. ETA Prediction Engine
-Machine learning models (via Tribuo) trained on historical delivery data consider:
-- 🗺️ Route distance and traffic patterns.
-- ⏰ Time of day and kitchen prep latency.
-
-### 3. Dynamic Optimization
-- **Personalized Ranking**: Tailoring search results to individual tastes.
-- **Dynamic Pricing**: (Experimental) Adjusting delivery fees based on real-time demand.
-
----
+#### 3. Smart Marketing Offers
+*   **Logic**: Rule-based targeting.
+*   **Goal**: Retain users with highly relevant discounts.
+*   **Endpoint**: `GET /api/ai/offers/{userId}`
 
 ## 📋 Prerequisites
-
 Before starting, ensure you have the following installed:
-- **Java 17+** & **Maven 3.8+**
-- **Node.js 18+** & **npm**
-- **Docker Desktop** (with Kubernetes enabled)
-- **kubectl** & **git**
+*   Java 17+
+*   Node.js 18+ & npm
+*   Docker Desktop (with Compose)
+*   Git
 
 ## 🛠️ Quick Start
 
 ### 1. Clone the Repository
-
 ```bash
 git clone <repository-url>
 cd food-delivery-platform
 ```
 
-### 2. Start Infrastructure (Kafka, Postgres, MongoDB, Redis)
-
+### 2. Build All Microservices
+We have included a specific script to help you get started, but standard Maven works too:
 ```bash
-docker-compose up -d
+./mvnw clean install -DskipTests
 ```
 
-### 3. Build All Microservices
-
+### 3. Start Infrastructure & Services
+You can use the interactive quick-start script:
 ```bash
-mvn clean install
+./quick-start.sh
 ```
+*Select **Option 2** for the full platform.*
 
-### 4. Start Microservices
-
+Or run manually with Docker Compose:
 ```bash
-# Terminal 1 - API Gateway
-cd api-gateway && mvn spring-boot:run
-
-# Terminal 2 - User Service
-cd user-service && mvn spring-boot:run
-
-# Terminal 3 - Restaurant Service
-cd restaurant-service && mvn spring-boot:run
-
-# Terminal 4 - Order Service
-cd order-service && mvn spring-boot:run
-
-# Terminal 5 - Delivery Service
-cd delivery-service && mvn spring-boot:run
-
-# Terminal 6 - Payment Service
-cd payment-service && mvn spring-boot:run
-
-# Terminal 7 - AI Recommendation Service
-cd ai-recommendation-service && mvn spring-boot:run
+docker-compose -f docker-compose-full.yml up --build -d
 ```
+*Note: This starts Postgres, MongoDB, Redis, Kafka, Zookeeper, all backend services, and the React frontend.*
 
-### 5. Start Frontend
-
-```bash
-cd frontend-react
-npm install
-npm run dev
-```
-
-Visit: **http://localhost:5173**
+### 4. Access the Application
+*   **Frontend**: http://localhost (or via Gateway at http://localhost:8080)
+*   **Eureka Dashboard**: http://localhost:8761
+*   **Kafka UI**: http://localhost:8090
 
 ## 🔄 Kafka Topics
-
-- `order-created`
-- `order-delivered`
-- `order-cancelled`
-- `menu-updated`
-- `payment-success`
-- `payment-failed`
-- `user-rating`
-- `search-events`
-- `delivery-location-update`
+*   `order-created` (New order placement)
+*   `payment-processed` (Payment confirmation)
+*   `delivery-updates` (Driver location/status changes)
 
 ## 🌐 API Endpoints
+All endpoints are accessible via the **API Gateway (8080)**.
 
-### User Service (8081)
-- `POST /api/users/register`
-- `POST /api/users/login`
-- `GET /api/users/{id}`
-- `PUT /api/users/{id}/preferences`
+### User Service
+*   `POST /api/users/register` - Register new user
+*   `POST /api/users/login` - Authenticate & get Token
 
-### Restaurant Service (8082)
-- `GET /api/restaurants`
-- `GET /api/restaurants/{id}`
-- `GET /api/restaurants/{id}/menu`
-- `POST /api/restaurants` (Admin)
+### Restaurant Service
+*   `GET /api/restaurants` - List all restaurants
+*   `GET /api/restaurants/{id}/menu` - Get menu items
 
-### Order Service (8083)
-- `POST /api/orders`
-- `GET /api/orders/{id}`
-- `GET /api/orders/user/{userId}`
-- `PUT /api/orders/{id}/status`
+### Order Service
+*   `POST /api/orders` - Create order
+*   `GET /api/orders/{id}` - Get order details
 
-### AI Service (8086)
-- `GET /ai/recommendations/{userId}`
-- `GET /ai/restaurants/ranked?userId={id}&lat={lat}&lng={lng}`
-- `GET /ai/eta/{orderId}`
-- `GET /ai/offers/{userId}`
+### AI Service
+*   `GET /api/ai/recommendations/{userId}` - Get smart recommendations
+*   `GET /api/ai/eta` - Predict delivery time
 
 ## 🐳 Docker Deployment
-
+The project is fully containerized. To view logs for a specific service:
 ```bash
-# Build all images
-docker-compose -f docker-compose.full.yml build
-
-# Run entire platform
-docker-compose -f docker-compose.full.yml up
+docker-compose -f docker-compose-full.yml logs -f <service-name>
 ```
-
-## ☸️ Kubernetes Deployment
-
-The project includes production-ready manifests in the `k8s/` directory.
-
-### 1. Setup Namespace & Config
-```bash
-kubectl apply -f k8s/configmap.yaml
-kubectl apply -f k8s/secrets.yaml
-```
-
-### 2. Deploy Infrastructure
-```bash
-kubectl apply -f k8s/postgres.yaml
-kubectl apply -f k8s/mongodb.yaml
-kubectl apply -f k8s/rabbitmq.yaml
-kubectl apply -f k8s/eureka.yaml
-```
-
-### 3. Deploy Application Services
-```bash
-kubectl apply -f k8s/
-```
-
-## 📊 Monitoring
-
-Access Grafana: **http://localhost:3000**
-- Username: `admin`
-- Password: `admin`
-
-Dashboards include:
-- Microservices metrics
-- Kafka consumer lag
-- AI inference latency
-- Order processing metrics
-
-## 🧪 Testing
-
-```bash
-# Run all tests
-mvn test
-
-# Run specific service tests
-cd user-service && mvn test
-```
-
----
-
-<div align="center">
-  <p>Built with ❤️ by <b>purvathota</b></p>
-  <p><i>Contributing excellence to the open-source delivery ecosystem.</i></p>
-</div>
+Example: `docker-compose -f docker-compose-full.yml logs -f ai-recommendation-service`
