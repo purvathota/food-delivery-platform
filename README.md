@@ -1,6 +1,6 @@
 <div align="center">
-  <img src="docs/logo.png" alt="SmartEats Logo" width="200" height="auto" />
-  <h1>SmartEats – Event-Driven Food Delivery Backend Platform 🍔</h1>
+  <img src="docs/logo.png" alt="SmartEats Logo" width="100" height="auto" />
+  <h1>🍔 SmartEats – Event-Driven Food Delivery Backend Platform</h1>
   <p>
     Next-generation microservices ecosystem for food delivery with AI-powered recommendations & ETA prediction.
   </p>
@@ -132,3 +132,10 @@ The project is fully containerized. To view logs for a specific service:
 docker-compose -f docker-compose-full.yml logs -f <service-name>
 ```
 Example: `docker-compose -f docker-compose-full.yml logs -f ai-recommendation-service`
+
+---
+
+<div align="center">
+  <p>Built with ❤️ by <b>purvathota</b></p>
+  <p><i>Contributing excellence to the open-source delivery ecosystem.</i></p>
+</div>
