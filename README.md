@@ -1,10 +1,21 @@
-# SmartEats – Event-Driven Food Delivery Backend Platform 🍔
-### Next-generation microservices ecosystem for food delivery with AI-powered recommendations & ETA prediction.
+<div align="center">
+  <img src="docs/logo.png" alt="SmartEats Logo" width="200" height="auto" />
+  <h1>SmartEats – Event-Driven Food Delivery Backend Platform 🍔</h1>
+  <p>
+    Next-generation microservices ecosystem for food delivery with AI-powered recommendations & ETA prediction.
+  </p>
 
-![Java](https://img.shields.io/badge/Java-17-orange) ![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.2-green) ![React](https://img.shields.io/badge/React-18-blue) ![Tribuo](https://img.shields.io/badge/AI-Tribuo-purple) ![License](https://img.shields.io/badge/License-MIT-grey)
+  <p>
+    <img src="https://img.shields.io/badge/Java-17-orange" alt="Java 17" />
+    <img src="https://img.shields.io/badge/Spring%20Boot-3.2-green" alt="Spring Boot 3.2" />
+    <img src="https://img.shields.io/badge/React-18-blue" alt="React 18" />
+    <img src="https://img.shields.io/badge/AI-Tribuo-purple" alt="Tribuo" />
+    <img src="https://img.shields.io/badge/License-MIT-grey" alt="License" />
+  </p>
+</div>
 
 ## 🌟 Overview
-The **SmartEats** is a state-of-the-art microservices application designed for scale, reliability, and intelligence in the on-demand food delivery industry. It demonstrates modern architectural patterns including event-driven communication (Kafka), machine learning integration (Tribuo) and database segregation (Postgres, Mongo).
+The **SmartEats – Event-Driven Food Delivery Backend Platform** is a state-of-the-art microservices application designed for scale, reliability, and intelligence in the on-demand food delivery industry. It demonstrates modern architectural patterns including event-driven communication (Kafka), machine learning integration (Tribuo) and database segregation (Postgres, Mongo).
 
 ## ✨ Key Features
 *   🧠 **AI-Driven Intelligence**: Personalized restaurant recommendations, dynamic ETA prediction, and partial smart offers.
